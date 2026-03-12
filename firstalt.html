@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happiest Birthday Daddy 🎂</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="content">
+        <div class="header-section">
+            <span class="badge">Happy Birthday! 🎈</span>
+            <h1>HAPPIEST BIRTHDAY<br><span class="highlight">DADDY</span> 🎂</h1>
+            <p class="intro-text">You're more than just a Dad, you're our hero. ❤️</p>
+        </div>
+
+        <div class="main-card">
+            <div class="card-glow"></div>
+            <div class="gif">
+                <video width="500" autoplay loop muted playsinline>
+                    <source src="gif3.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="card-footer">
+                <p class="tagline">Tap below to see your surprises!</p>
+                <div class="action-area">
+                    <button class="but" id="gifts-btn" onclick="window.location.href='secondalt.html'">
+                        🎁 Open Your Gifts
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="decoration-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const particles = [];
+        const colors = ['#dc143c', '#ff69b4', '#ffd700', '#ffffff', '#ffccd5'];
+
+        for (let i = 0; i < 70; i++) {
+            particles.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                r: Math.random() * 2.5 + 0.5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                sx: (Math.random() - 0.5) * 0.4,
+                sy: (Math.random() - 0.5) * 0.4,
+                opacity: Math.random() * 0.5 + 0.2,
+                pulse: Math.random() * Math.PI * 2
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.pulse += 0.015;
+                p.x += p.sx;
+                p.y += p.sy;
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r * (0.8 + 0.2 * Math.sin(p.pulse)), 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.opacity * (0.7 + 0.3 * Math.sin(p.pulse));
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+
+</html>

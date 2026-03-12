@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To The Most Handsome Man 🎬</title>
+    <link rel="stylesheet" href="style5.css">
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <canvas id="particles-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="page-wrapper">
+        <h1 class="title">To The Most Handsome Man... 🎥</h1>
+
+        <div class="cloud">
+            <video class="videxp" controls>
+                <source src="video2.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- ══════════════════════════
+             TIC-TAC-TOE CHALLENGE
+        ══════════════════════════ -->
+        <div class="challenge-section">
+            <div class="challenge-header">
+                <span class="trophy">🎮</span>
+                <h2 class="challenge-title">Beat Me To Open Your Letter!</h2>
+                <p class="challenge-subtitle">Win as Daddy (X) to unlock 💌 your letter</p>
+            </div>
+
+            <!-- Scoreboard -->
+            <div class="scoreboard">
+                <div class="score-block">
+                    <span class="score-label" id="score-x-label">Daddy (X)</span>
+                    <span class="score-val" id="score-x">0</span>
+                </div>
+                <div class="score-block draw-block">
+                    <span class="score-label">Draw</span>
+                    <span class="score-val" id="score-draw">0</span>
+                </div>
+                <div class="score-block">
+                    <span class="score-label" id="score-o-label">🤖 AI (O)</span>
+                    <span class="score-val" id="score-o">0</span>
+                </div>
+            </div>
+
+            <!-- Status -->
+            <div class="status-bar">
+                <span id="status-msg">🎯 Your turn (X)</span>
+            </div>
+
+            <!-- Board -->
+            <div class="board" id="board">
+                <div class="cell" id="c0" onclick="handleClick(0)"></div>
+                <div class="cell" id="c1" onclick="handleClick(1)"></div>
+                <div class="cell" id="c2" onclick="handleClick(2)"></div>
+                <div class="cell" id="c3" onclick="handleClick(3)"></div>
+                <div class="cell" id="c4" onclick="handleClick(4)"></div>
+                <div class="cell" id="c5" onclick="handleClick(5)"></div>
+                <div class="cell" id="c6" onclick="handleClick(6)"></div>
+                <div class="cell" id="c7" onclick="handleClick(7)"></div>
+                <div class="cell" id="c8" onclick="handleClick(8)"></div>
+            </div>
+
+            <!-- Win overlay -->
+            <div class="win-overlay" id="win-overlay">
+                <div class="win-content">
+                    <div class="win-emoji" id="win-emoji">🎉</div>
+                    <p class="win-msg" id="win-msg">DADDY WINS!</p>
+                    <p class="win-sub" id="win-sub">Opening your special letter... 💌</p>
+                    
+                    <div class="countdown-ring" id="countdown-ring">
+                        <svg viewBox="0 0 60 60" class="ring-svg">
+                            <circle cx="30" cy="30" r="26" class="ring-bg"/>
+                            <circle cx="30" cy="30" r="26" class="ring-progress" id="ring-progress"/>
+                        </svg>
+                        <span class="countdown-num" id="countdown-num">3</span>
+                    </div>
+
+                    <div id="final-link-container" style="display:none; margin-top: 15px;">
+                         <button class="play-again-btn" onclick="window.location.href='letter.html'" style="background: linear-gradient(135deg, #ffd700, #daa520); color: #000; box-shadow: 0 8px 25px rgba(255,215,0,0.4);">
+                            💌 Open Letter Now
+                         </button>
+                    </div>
+
+                    <button class="play-again-btn" id="play-again-btn" onclick="resetGame()">Play Again 🔄</button>
+                </div>
+            </div>
+
+            <button class="reset-btn" onclick="resetGame()">🔄 New Game</button>
+        </div>
+
+    </div>
+
+    <script>
+        // ─── Particles ───────────────────────────────────────────────────
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const particles = [];
+        const colors = ['#dc143c','#ff69b4','#ffd700','#ffffff','#9b59b6'];
+        for(let i = 0; i < 65; i++){
+            particles.push({
+                x: Math.random() * canvas.width, y: Math.random() * canvas.height,
+                r: Math.random() * 2.5 + 0.5,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                speedX: (Math.random() - 0.5) * 0.4, speedY: (Math.random() - 0.5) * 0.4,
+                opacity: Math.random() * 0.5 + 0.15, pulse: Math.random() * Math.PI * 2
+            });
+        }
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.pulse += 0.018; p.x += p.speedX; p.y += p.speedY;
+                if(p.x < 0) p.x = canvas.width; if(p.x > canvas.width) p.x = 0;
+                if(p.y < 0) p.y = canvas.height; if(p.y > canvas.height) p.y = 0;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r * (0.85 + 0.15 * Math.sin(p.pulse)), 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = p.opacity * (0.7 + 0.3 * Math.sin(p.pulse));
+                ctx.fill();
+            });
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // ─── Confetti ────────────────────────────────────────────────────
+        const cCanvas = document.getElementById('confetti-canvas');
+        const cCtx = cCanvas.getContext('2d');
+        cCanvas.style.cssText = 'position:fixed;inset:0;z-index:200;pointer-events:none;';
+        let confettiRunning = false, confettiPieces = [];
+
+        function startConfetti() {
+            cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight;
+            confettiPieces = Array.from({length:160},()=>({
+                x: Math.random()*cCanvas.width, y: -30,
+                w: Math.random()*12+5, h: Math.random()*7+3,
+                r: Math.random()*Math.PI*2,
+                color: colors[Math.floor(Math.random()*colors.length)],
+                vy: Math.random()*4+2, vx: (Math.random()-0.5)*3,
+                vr: (Math.random()-0.5)*0.18
+            }));
+            confettiRunning = true;
+            runConfetti();
+        }
+
+        function runConfetti() {
+            if (!confettiRunning) { cCtx.clearRect(0,0,cCanvas.width,cCanvas.height); return; }
+            cCtx.clearRect(0,0,cCanvas.width,cCanvas.height);
+            confettiPieces.forEach(p => {
+                p.y+=p.vy; p.x+=p.vx; p.r+=p.vr;
+                cCtx.save();
+                cCtx.translate(p.x,p.y); cCtx.rotate(p.r);
+                cCtx.fillStyle=p.color; cCtx.globalAlpha=0.88;
+                cCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+                cCtx.restore();
+            });
+            confettiPieces = confettiPieces.filter(p=>p.y < cCanvas.height+20);
+            if (confettiPieces.length > 0) requestAnimationFrame(runConfetti);
+            else confettiRunning = false;
+        }
+
+        // ─── Game logic ──────────────────────────────────────────────────
+        let board = Array(9).fill('');
+        let currentPlayer = 'X';
+        let gameOver = false;
+        const gameMode = 'ai'; 
+        const scores = { X:0, O:0, draw:0 };
+        const WINS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+        function getTurnMsg(p) {
+            return p==='X' ? "🎯 Your turn (X)" : "🤖 AI thinking...";
+        }
+
+        function handleClick(idx) {
+            if (gameOver || board[idx]) return;
+            if (currentPlayer==='O') return;
+            makeMove(idx, currentPlayer);
+            if (!gameOver && currentPlayer==='O') {
+                document.getElementById('status-msg').textContent = '🤖 AI thinking...';
+                setTimeout(()=>{ const m=getBestMove(); if(m!==-1) makeMove(m,'O'); }, 650);
+            }
+        }
+
+        function makeMove(idx, player) {
+            board[idx] = player;
+            const cell = document.getElementById('c'+idx);
+            cell.textContent = player;
+            cell.classList.add(player==='X'?'x-mark':'o-mark','placed');
+            const result = checkWin();
+            if (result) {
+                handleEnd(result);
+            } else if (board.every(c=>c)) {
+                handleEnd('draw');
+            } else {
+                currentPlayer = currentPlayer==='X'?'O':'X';
+                document.getElementById('status-msg').textContent = getTurnMsg(currentPlayer);
+            }
+        }
+
+        function checkWin() {
+            for (const [a,b,c] of WINS) {
+                if (board[a] && board[a]===board[b] && board[a]===board[c]) {
+                    [a,b,c].forEach(i=>document.getElementById('c'+i).classList.add('winner'));
+                    return board[a];
+                }
+            }
+            return null;
+        }
+
+        function handleEnd(result) {
+            gameOver = true;
+            const overlay  = document.getElementById('win-overlay');
+            const msg      = document.getElementById('win-msg');
+            const sub      = document.getElementById('win-sub');
+            const emo      = document.getElementById('win-emoji');
+            const playBtn  = document.getElementById('play-again-btn');
+            const finalLnk = document.getElementById('final-link-container');
+
+            if (result==='draw') {
+                scores.draw++;
+                emo.textContent  = '🤝';
+                msg.textContent  = "IT'S A DRAW!";
+                sub.textContent  = 'Try again to unlock the letter... 💌';
+                playBtn.style.display = 'block';
+                finalLnk.style.display = 'none';
+                document.getElementById('countdown-ring').style.display = 'none';
+            } else if (result==='X') {
+                // ⭐ DADDY WINS → open letter after countdown
+                scores.X++;
+                emo.textContent  = '🎉';
+                msg.textContent  = 'YOU WIN! 🏆';
+                sub.textContent  = 'Opening your special letter... 💌';
+                playBtn.style.display = 'none';
+                finalLnk.style.display = 'none';
+                document.getElementById('countdown-ring').style.display = 'flex';
+                startConfetti();
+                startCountdown();
+            } else {
+                // AI wins
+                scores.O++;
+                emo.textContent  = '🤖';
+                msg.textContent  = 'AI WINS! 🤖';
+                sub.textContent  = 'Try again, Daddy! 😄';
+                playBtn.style.display = 'block';
+                finalLnk.style.display = 'none';
+                document.getElementById('countdown-ring').style.display = 'none';
+            }
+
+            document.getElementById('score-x').textContent    = scores.X;
+            document.getElementById('score-o').textContent    = scores.O;
+            document.getElementById('score-draw').textContent = scores.draw;
+            overlay.classList.add('show');
+        }
+
+        function startCountdown() {
+            let count = 3;
+            const numEl  = document.getElementById('countdown-num');
+            const ring   = document.getElementById('ring-progress');
+            const ringContainer = document.getElementById('countdown-ring');
+            const finalLnk = document.getElementById('final-link-container');
+            const total  = 2 * Math.PI * 26;
+            
+            ring.style.strokeDasharray  = total;
+            ring.style.strokeDashoffset = 0;
+            numEl.textContent = count;
+
+            const interval = setInterval(()=>{
+                count--;
+                numEl.textContent = count <= 0 ? '💌' : count;
+                const progress = (3 - count) / 3;
+                ring.style.strokeDashoffset = total * progress;
+
+                if (count <= 0) {
+                    clearInterval(interval);
+                    // Force navigation with multiple fallbacks
+                    try {
+                        window.location.href = 'letter.html';
+                        // If redirect hasn't happened in 1s, show fallback button
+                        setTimeout(() => {
+                            ringContainer.style.display = 'none';
+                            finalLnk.style.display = 'block';
+                            document.getElementById('win-sub').textContent = "Almost there! Click below if it doesn't open:";
+                        }, 1000);
+                    } catch (e) {
+                        ringContainer.style.display = 'none';
+                        finalLnk.style.display = 'block';
+                    }
+                }
+            }, 1000);
+        }
+
+        function resetGame() {
+            board = Array(9).fill('');
+            currentPlayer = 'X';
+            gameOver = false;
+            confettiRunning = false;
+            for(let i=0;i<9;i++){
+                const c = document.getElementById('c'+i);
+                c.textContent=''; c.className='cell';
+            }
+            document.getElementById('win-overlay').classList.remove('show');
+            document.getElementById('countdown-ring').style.display = 'none';
+            document.getElementById('final-link-container').style.display = 'none';
+            document.getElementById('play-again-btn').style.display = 'block';
+            document.getElementById('status-msg').textContent = getTurnMsg('X');
+        }
+
+        function getBestMove() {
+            let best=-Infinity, move=-1;
+            // Introduce a larger chance of "mistake" (30%) so Daddy can win easily
+            if (Math.random() < 0.3) {
+                const available = board.map((c,i)=>c==='' ? i : null).filter(i=>i!==null);
+                if (available.length > 0) return available[Math.floor(Math.random() * available.length)];
+            }
+            for(let i=0;i<9;i++){
+                if(!board[i]){ board[i]='O'; const s=minimax(board,0,false); board[i]=''; if(s>best){best=s;move=i;} }
+            }
+            return move;
+        }
+        function minimax(b,d,isMax){
+            const w=evalBoard(b);
+            if(w!==null) return w;
+            if(b.every(c=>c)) return 0;
+            if(isMax){
+                let best=-Infinity;
+                for(let i=0;i<9;i++) if(!b[i]){b[i]='O';best=Math.max(best,minimax(b,d+1,false));b[i]='';}
+                return best;
+            } else {
+                let best=Infinity;
+                for(let i=0;i<9;i++) if(!b[i]){b[i]='X';best=Math.min(best,minimax(b,d+1,true));b[i]='';}
+                return best;
+            }
+        }
+        function evalBoard(b){
+            for(const [a,c,d] of WINS){ if(b[a]&&b[a]===b[c]&&b[a]===b[d]) return b[a]==='O'?10:-10; }
+            return null;
+        }
+    </script>
+</body>
+</html>

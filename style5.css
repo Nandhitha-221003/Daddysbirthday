@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #080015;
+    position: relative;
+}
+
+.bg-gradient {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 30%, rgba(220, 20, 60, 0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(100, 0, 160, 0.25) 0%, transparent 50%),
+        linear-gradient(160deg, #080015 0%, #160022 60%, #0a001a 100%);
+    z-index: 0;
+}
+
+#particles-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatOrb 16s ease-in-out infinite;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(#dc143c, transparent);
+    top: -80px;
+    left: -80px;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(#9b59b6, transparent);
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -8s;
+}
+
+@keyframes floatOrb {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -30px); }
+}
+
+/* Page layout */
+.page-wrapper {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 35px;
+    padding: 40px 20px 80px;
+    min-height: 100vh;
+}
+
+/* Title */
+.title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(32px, 4.5vw, 56px);
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, #ffd700 35%, #dc143c 70%, #ffd700 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    animation: titleIn 1s ease-out forwards;
+    filter: drop-shadow(0 0 20px rgba(220, 20, 60, 0.3));
+}
+
+@keyframes titleIn {
+    from { opacity: 0; transform: translateY(-25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Video wrapper */
+.cloud {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    padding: 22px;
+    animation: cardIn 1s cubic-bezier(0.23, 1, 0.32, 1) 0.3s both;
+    position: relative;
+}
+
+.cloud::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #dc143c, #ff69b4, #ffd700, #dc143c);
+    background-size: 300% 300%;
+    animation: borderGlow 4s linear infinite;
+    z-index: -1;
+}
+
+@keyframes borderGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: scale(0.8) translateY(30px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.videxp {
+    width: clamp(260px, 45vw, 480px);
+    height: clamp(180px, 30vw, 340px);
+    border-radius: 18px;
+    display: block;
+}
+
+/* ─── Challenge section (Tic-Tac-Toe) ───────────────────── */
+.challenge-section {
+    max-width: 480px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,0.09);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.1);
+    padding: 30px 22px;
+    animation: cardIn 1s cubic-bezier(0.23,1,0.32,1) 0.5s both;
+    position: relative;
+}
+
+.challenge-header { text-align: center; }
+.trophy {
+    font-size: 44px; display: block; margin-bottom: 8px;
+    animation: trophyBounce 2s ease-in-out infinite;
+}
+@keyframes trophyBounce {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-10px) rotate(5deg); }
+}
+.challenge-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(24px, 3.5vw, 34px);
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, #ffe0c0 40%, #ffd700 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.challenge-subtitle { font-size: 13px; color: rgba(255,200,220,0.7); font-style: italic; }
+
+.scoreboard { display: flex; gap: 10px; width: 100%; justify-content: center; }
+.score-block {
+    flex: 1; max-width: 120px;
+    background: rgba(220,20,60,0.1);
+    border-radius: 12px; padding: 10px 5px; text-align: center;
+    border: 1px solid rgba(220,20,60,0.15);
+}
+.draw-block { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.08); }
+.score-label { display: block; font-size: 9px; font-weight: 700; letter-spacing: 1px; color: rgba(255,180,200,0.6); }
+.score-val { display: block; font-size: 26px; font-weight: 700; color: #fff; }
+
+.status-bar {
+    width: 100%; text-align: center; padding: 10px;
+    background: rgba(255,255,255,0.04); border-radius: 50px;
+}
+#status-msg { font-size: 14px; font-weight: 600; color: rgba(255,220,230,0.9); }
+
+.board {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 8px;
+    padding: 15px; background: rgba(0,0,0,0.2);
+    border-radius: 18px; width: 100%; max-width: 320px; aspect-ratio: 1;
+}
+.cell {
+    background: rgba(255,255,255,0.04); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: clamp(30px, 5vw, 48px); font-weight: 900; cursor: pointer;
+    transition: all 0.2s;
+}
+.cell:hover:not(.placed) { background: rgba(255,255,255,0.08); transform: scale(1.05); }
+.cell.x-mark { color: #ff3b6b; text-shadow: 0 0 15px rgba(255,59,107,0.5); }
+.cell.o-mark { color: #4fc3f7; text-shadow: 0 0 15px rgba(79,195,247,0.5); }
+.cell.winner { background: rgba(255,215,0,0.15) !important; border: 1px solid #ffd700; animation: winnerPulse 0.5s ease infinite alternate; }
+@keyframes winnerPulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+.win-overlay {
+    position: absolute; inset: 0; border-radius: 28px;
+    background: rgba(8,0,21,0.95); backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 50; opacity: 0; pointer-events: none; transition: 0.4s;
+}
+.win-overlay.show { opacity: 1; pointer-events: all; }
+.win-content { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.win-emoji { font-size: 60px; }
+.win-msg { font-family: 'Dancing Script', cursive; font-size: 36px; font-weight: 700; color: #ffd700; }
+.win-sub { font-size: 14px; color: rgba(255,200,220,0.8); }
+
+.countdown-ring { position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
+.ring-svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 4; }
+.ring-progress { fill: none; stroke: #ffd700; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.countdown-num { position: absolute; font-size: 20px; font-weight: 700; color: #ffd700; }
+
+.play-again-btn {
+    padding: 12px 30px; font-size: 15px; font-weight: 700; color: white;
+    background: linear-gradient(135deg, #dc143c, #9b0020);
+    border: none; border-radius: 50px; cursor: pointer; transition: 0.3s;
+}
+.play-again-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(220,20,60,0.5); }
+
+.reset-btn {
+    padding: 10px 25px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.05); border: none; border-radius: 50px; cursor: pointer;
+}
+.reset-btn:hover { color: white; background: rgba(255,255,255,0.1); }
